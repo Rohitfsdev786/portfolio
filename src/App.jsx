@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { profile } from './data'
-import { applyAccent, useRevealAndEffects, useTheme } from './hooks'
-import Space from './components/Space'
+import { applyAccent, useRevealAndEffects, usePhoto, useSiteConfig } from './hooks'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -12,8 +11,8 @@ import Contact from './components/Contact'
 import Palette from './components/Palette'
 
 export default function App() {
-  const { dark, toggle } = useTheme()
-  const [photo, setPhoto] = useState(null)
+  const photo = usePhoto()
+  const cfg = useSiteConfig()
   const [palOpen, setPalOpen] = useState(false)
 
   useRevealAndEffects()
@@ -28,31 +27,38 @@ export default function App() {
     return () => removeEventListener('keydown', onKey)
   }, [])
 
-  const go = (id) => () => { location.hash = id }
+  const go = (id) => () => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
   const commands = [
     { label: 'Go to About', run: go('about') },
     { label: 'Go to Work', run: go('work') },
     { label: 'Go to Experience', run: go('experience') },
     { label: 'Go to Tech stack', run: go('stack') },
     { label: 'Go to Contact', run: go('contact') },
-    { label: 'Toggle dark / light theme', run: toggle },
+    ...(cfg.resume ? [{ label: 'Download resume', run: () => (location.href = '/resume.pdf') }] : []),
+    { label: 'Open GitHub', run: () => window.open(profile.github, '_blank', 'noopener') },
+    { label: 'Open LinkedIn', run: () => window.open(profile.linkedin, '_blank', 'noopener') },
     { label: 'Send me an email', run: () => (location.href = `mailto:${profile.email}`) },
   ]
 
   return (<>
+    <a className="skip" href="#main">Skip to content</a>
     <div className="bar" id="bar" />
-    <Space dark={dark} />
     <div className="glow" id="glow" />
-    <Navbar dark={dark} onToggle={toggle} onPalette={() => setPalOpen(true)} />
-    <main>
-      <Hero photo={photo} onPhoto={setPhoto} />
+    <Navbar onPalette={() => setPalOpen(true)} />
+    <main id="main">
+      <Hero photo={photo} resume={cfg.resume} />
       <About photo={photo} />
       <Work />
       <Experience />
       <Stack />
       <Contact />
     </main>
-    <footer>© 2027 {profile.name} · GitHub · LinkedIn · X</footer>
+    <footer>
+      <a className="fmail" href={`mailto:${profile.email}`}>{profile.email}</a>
+      <div>© {new Date().getFullYear()} {profile.name} ·{' '}
+      <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a> ·{' '}
+      <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+    </footer>
     <Palette open={palOpen} onClose={() => setPalOpen(false)} commands={commands} />
   </>)
 }

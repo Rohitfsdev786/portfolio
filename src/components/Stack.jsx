@@ -1,17 +1,36 @@
-import { useMemo } from 'react'
-import { stack } from '../data'
+import { useEffect, useMemo, useState } from 'react'
+import { stack, profile } from '../data'
+import { api } from '../api'
+
+const level = (n) => (n === 0 ? 0 : n === 1 ? 1 : n <= 3 ? 2 : n <= 6 ? 3 : 4)
 
 export default function Stack() {
-  const cells = useMemo(() => Array.from({ length: 26 * 7 }, () => {
-    const v = Math.random()
-    return v < 0.35 ? 0 : v < 0.6 ? 1 : v < 0.8 ? 2 : v < 0.93 ? 3 : 4
-  }), [])
+  const [data, setData] = useState(null)
+  const [failed, setFailed] = useState(false)
+  useEffect(() => { api('/api/github/activity').then(setData).catch(() => setFailed(true)) }, [])
+
+  const cells = useMemo(() => {
+    if (!data) return null
+    const lead = new Date(data.days[0].date + 'T00:00:00Z').getUTCDay() // weekday offset so columns are Sun–Sat
+    return [...Array(lead).fill(null), ...data.days]
+  }, [data])
+
   return (
     <section id="stack">
       <h2 className="reveal">Tech stack</h2>
       <div className="stack reveal">{stack.map((s) => <span key={s}>{s}</span>)}</div>
-      <div className="heat reveal">{cells.map((l, i) => <i key={i} className={'l' + l} />)}</div>
-      <p className="cap">Coding activity (sample data — connect your GitHub later)</p>
+      {cells && (
+        <div className="heat reveal" role="img" aria-label="GitHub activity over the last 6 months">
+          {cells.map((d, i) => d
+            ? <i key={i} className={'l' + level(d.count)} title={`${d.count} on ${d.date}`} />
+            : <i key={i} className="x" />)}
+        </div>
+      )}
+      <p className="cap">
+        {cells && <>{data.total} {data.source === 'graphql' ? 'contributions' : 'recent public events'} in the last 6 months · </>}
+        {failed && 'GitHub activity unavailable right now · '}
+        <a href={profile.github} target="_blank" rel="noopener noreferrer">@{profile.githubUser} on GitHub</a>
+      </p>
     </section>
   )
 }

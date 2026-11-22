@@ -1,19 +1,29 @@
+import { useState } from 'react'
 import { accents } from '../data'
 import { applyAccent } from '../hooks'
 
-export default function Navbar({ dark, onToggle, onPalette }) {
+const links = [['about', 'About'], ['work', 'Work'], ['experience', 'Experience'], ['stack', 'Stack'], ['contact', 'Contact']]
+
+export default function Navbar({ onPalette }) {
+  const [open, setOpen] = useState(false)
   const pick = (c) => { applyAccent(c); try { localStorage.setItem('acc', c) } catch {} }
   return (
     <nav>
-      <div className="logo">YN.dev</div>
+      <a className="logo" href="#top" aria-label="Home">RK.dev</a>
       <div className="nav-r">
-        <a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#stack">Stack</a><a href="#contact">Contact</a>
+        {links.map(([id, label]) => <a key={id} className="nl" href={`#${id}`}>{label}</a>)}
         <span className="dots">
-          {accents.map((c) => <button key={c} style={{ background: c }} aria-label="Accent color" onClick={() => pick(c)} />)}
+          {accents.map((c) => <button key={c} style={{ background: c }} aria-label={`Accent color ${c}`} onClick={() => pick(c)} />)}
         </span>
         <button className="kbtn" onClick={onPalette}>Ctrl K</button>
-        <button id="theme" aria-label="Toggle theme" onClick={onToggle}>{dark ? '☀' : '☾'}</button>
+        <a className="hire" href="#contact">Hire me</a>
+        <button className="burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>{open ? '✕' : '☰'}</button>
       </div>
+      {open && (
+        <div className="mnav" onClick={() => setOpen(false)}>
+          {links.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
+        </div>
+      )}
     </nav>
   )
 }

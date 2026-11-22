@@ -8,8 +8,8 @@ export default function About({ photo }) {
         <div className="reveal"><div className="ring"><Frame photo={photo} /></div></div>
         <div className="reveal">
           <h2>About me</h2>
-          <p>I’m a full stack web developer who cares about clean code, thoughtful design and measurable results. I work across the whole product: interface, API, database and deployment.</p>
-          <p>I enjoy turning rough ideas into reliable products, and I’m always learning new tools to deliver better work.</p>
+          <p>I’m a BCA 2026 graduate aiming for a full stack web developer role. I care about clean code, thoughtful design and building things that actually work, from the interface to the server.</p>
+          <p>I build projects with HTML, CSS, JavaScript, React and Tailwind CSS, and I’m always learning new tools to ship better work.</p>
           <div className="facts">{facts.map((f) => <div key={f.s}><b>{f.b}</b><span>{f.s}</span></div>)}</div>
         </div>
       </div>

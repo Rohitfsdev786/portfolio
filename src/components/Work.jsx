@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { work } from '../data'
+import { work, profile } from '../data'
 
 function Counter({ n }) {
   const ref = useRef(null)
@@ -36,9 +36,16 @@ export default function Work() {
             <h3>{w.title}</h3>
             <p>{w.text}</p>
             {w.tags && <div className="chips">{w.tags.map((t) => <span key={t}>{t}</span>)}</div>}
+            {(w.live || w.repo) && (
+              <div className="plinks">
+                {w.live && <a href={w.live} target="_blank" rel="noopener noreferrer">Live ↗</a>}
+                {w.repo && <a href={w.repo} target="_blank" rel="noopener noreferrer">Code ↗</a>}
+              </div>
+            )}
           </div>
         ))}
       </div>
+      <p className="cap"><a href={profile.github} target="_blank" rel="noopener noreferrer">See more projects on GitHub →</a></p>
     </section>
   )
 }

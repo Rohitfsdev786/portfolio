@@ -1,32 +1,41 @@
-import Experience from "./components/Experience"
-
-// Edit this file to put your own content in the portfolio.
+// ======================================================================
+// EDIT THIS FILE to change the content of the portfolio.
+//  - profile.email      -> shown on the site (mailto link)
+//  - work[]             -> your projects. Add `live:` and/or `repo:` for buttons.
+//      wide: true       -> card takes 2 columns
+//  - experience[]       -> education / training / jobs
+//  - stack[]            -> skills chips
+// Messages from the contact form go to CONTACT_TO in the .env file.
+// ======================================================================
 export const profile = {
   name: 'Rohit Kumar',
-  email: 'rohitpp1200@gmail.com',
-
-  roles: ['Full Stack Developer', 'React & Node.js Engineer', 'Problem Solver', 'UI Enthusiast'],
+  email: 'rohit.kumar.fsdev@gmail.com',
+  github: 'https://github.com/Rohitfsdev786',
+  githubUser: 'Rohitfsdev786',
+  linkedin: 'https://www.linkedin.com/in/rohit-kumar-80818b451/',
+  roles: ['Full Stack Developer', 'React Developer', 'Frontend Engineer', 'Problem Solver'],
 }
 
-export const accents = ['#5b5bf0', '#10b981', '#e11d48', '#f59e0b']
+export const accents = ['#8b8bff', '#34d399', '#fb7185', '#fbbf24']
 
 export const work = [
-  { type: 'project', wide: true, thumb: true, title: 'Project One — SaaS Dashboard', text: 'Real-time analytics with role-based access and a clean admin experience.', tags: ['React', 'Node.js', 'PostgreSQL'] },
-  { type: 'stat', n: 3, title: 'Years building', text: 'Web apps shipped to real users.' },
-  { type: 'stat', n: 15, title: 'Projects', text: 'Frontend, backend and full stack.' },
-  { type: 'project', title: 'Project Two — E-commerce', text: 'Cart, payments and order tracking.', tags: ['Next.js', 'Stripe'] },
-  { type: 'project', wide: true, title: 'Project Three — AI Chat App', text: 'Streaming responses, auth, and chat history stored per user.', tags: ['TypeScript', 'MongoDB', 'REST API'] },
-  { type: 'project', title: 'Project Four — Blog CMS', text: 'Markdown editor with SEO built in.' },
+  { type: 'project', wide: true, thumb: true, title: 'TaskFlow — Todo App', text: 'A feature-rich task manager with a clean, recruiter-friendly structure and theme.', tags: ['React', 'Vite', 'Tailwind CSS'], live: '', repo: '' },
+  { type: 'stat', n: 4, title: 'Projects built', text: 'Hands-on React and JavaScript projects.' },
+  { type: 'stat', n: 45, title: 'Days of training', text: 'Certified at ThinkNext Technologies.' },
+  { type: 'project', title: 'Weather App', text: 'Fetches live data from a weather API and shows current conditions.', tags: ['JavaScript', 'REST API'] },
+  { type: 'project', wide: true, title: 'This Portfolio', text: 'Animated space theme, command palette, working contact form and a Node.js + Express backend.', tags: ['React', 'Node.js', 'Express'] },
+  { type: 'project', title: 'Modern Login Page', text: 'Clean, responsive login UI.', tags: ['HTML', 'CSS', 'JavaScript'] },
 ]
 
 export const experience = [
- {  }
+  { when: 'Class of 2026', title: 'BCA — Sant Baba Bhag Singh University', text: 'Bachelor of Computer Applications.' },
+  { when: 'Certified', title: '45-Day Training — ThinkNext Technologies', text: 'Completed the 45-day training program and earned a certificate.' },
 ]
 
-export const stack = ['HTML / CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Node.js', 'Express', 'MongoDB', 'PostgreSQL', 'Git & GitHub', 'Docker']
+export const stack = ['HTML', 'CSS', 'JavaScript', 'React', 'Tailwind CSS', 'Git & GitHub']
 
 export const facts = [
-  { b: '3+', s: 'Years experience' },
-  { b: '15+', s: 'Projects delivered' },
-  { b: '100%', s: 'Client focus' },
+  { b: 'BCA', s: 'Class of 2026' },
+  { b: '4+', s: 'Projects built' },
+  { b: '45 days', s: 'Industry training' },
 ]

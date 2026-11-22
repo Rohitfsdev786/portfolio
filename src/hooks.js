@@ -1,17 +1,5 @@
 import { useEffect, useState } from 'react'
-
-export function useTheme() {
-  const [theme, setTheme] = useState(() => {
-    try { return localStorage.getItem('theme') } catch { return null }
-  })
-  useEffect(() => {
-    if (!theme) return
-    document.documentElement.setAttribute('data-theme', theme)
-    try { localStorage.setItem('theme', theme) } catch {}
-  }, [theme])
-  const dark = theme ? theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches
-  return { dark, toggle: () => setTheme(dark ? 'light' : 'dark') }
-}
+import { api } from './api'
 
 export function applyAccent(c) {
   const r = document.documentElement
@@ -49,14 +37,32 @@ export function useRevealAndEffects() {
     })
 
     const bar = document.getElementById('bar')
+    const glow = document.getElementById('glow')
     const onScroll = () => {
       const h = document.documentElement
-      bar.style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100 + '%'
+      if (bar) bar.style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100 + '%'
     }
-    const glow = document.getElementById('glow')
-    const onMove = (e) => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px' }
-    addEventListener('scroll', onScroll)
-    addEventListener('pointermove', onMove)
+    const onMove = (e) => { if (glow) { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px' } }
+    addEventListener('scroll', onScroll, { passive: true })
+    addEventListener('pointermove', onMove, { passive: true })
     return () => { io.disconnect(); removeEventListener('scroll', onScroll); removeEventListener('pointermove', onMove) }
   }, [])
+}
+
+// Uses /photo.jpg (put your photo in the `public` folder) and only if it really exists.
+export function usePhoto(src = '/photo.jpg') {
+  const [photo, setPhoto] = useState(null)
+  useEffect(() => {
+    const img = new Image()
+    img.onload = () => setPhoto(src)
+    img.src = src
+  }, [src])
+  return photo
+}
+
+// Asks the backend what is available (resume file, mail configured...).
+export function useSiteConfig() {
+  const [cfg, setCfg] = useState({ resume: false })
+  useEffect(() => { api('/api/config').then(setCfg).catch(() => {}) }, [])
+  return cfg
 }
