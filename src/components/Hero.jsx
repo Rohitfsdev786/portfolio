@@ -2,7 +2,7 @@ import Frame from './Frame'
 import { profile } from '../data'
 import { useTypewriter } from '../hooks'
 
-export default function Hero({ photo, resume }) {
+export default function Hero({ photo }) {
   const text = useTypewriter(profile.roles)
   return (
     <section className="hero" id="top">
@@ -15,7 +15,7 @@ export default function Hero({ photo, resume }) {
           <div className="cta reveal">
             <a className="btn p" href="#work">View my work</a>
             <a className="btn s" href="#contact">Contact me</a>
-            {resume && <a className="btn s" href="/resume.pdf" download>Resume ↓</a>}
+            <a className="btn s" href="/resume.pdf" target="_blank" rel="noopener">Resume ↓</a>
           </div>
         </div>
         <div className="photo reveal">

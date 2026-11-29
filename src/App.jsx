@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { profile } from './data'
-import { applyAccent, useRevealAndEffects, usePhoto, useSiteConfig } from './hooks'
+import { applyAccent, useRevealAndEffects, usePhoto } from './hooks'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -12,7 +12,6 @@ import Palette from './components/Palette'
 
 export default function App() {
   const photo = usePhoto()
-  const cfg = useSiteConfig()
   const [palOpen, setPalOpen] = useState(false)
 
   useRevealAndEffects()
@@ -34,7 +33,7 @@ export default function App() {
     { label: 'Go to Experience', run: go('experience') },
     { label: 'Go to Tech stack', run: go('stack') },
     { label: 'Go to Contact', run: go('contact') },
-    ...(cfg.resume ? [{ label: 'Download resume', run: () => (location.href = '/resume.pdf') }] : []),
+    { label: 'Open resume', run: () => window.open('/resume.pdf', '_blank', 'noopener') },
     { label: 'Open GitHub', run: () => window.open(profile.github, '_blank', 'noopener') },
     { label: 'Open LinkedIn', run: () => window.open(profile.linkedin, '_blank', 'noopener') },
     { label: 'Send me an email', run: () => (location.href = `mailto:${profile.email}`) },
@@ -46,8 +45,8 @@ export default function App() {
     <div className="glow" id="glow" />
     <Navbar onPalette={() => setPalOpen(true)} />
     <main id="main">
-      <Hero photo={photo} resume={cfg.resume} />
-      <About photo={photo} />
+      <Hero photo={photo} />
+      <About />
       <Work />
       <Experience />
       <Stack />

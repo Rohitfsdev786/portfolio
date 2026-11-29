@@ -1,6 +1,6 @@
 # Rohit Kumar — Portfolio (React + Vite + Express)
 
-Dark-only portfolio with a real backend:
+Light (white) theme portfolio with a real backend:
 - Working contact form (validation, spam protection, rate limit, saved to file + emailed to you)
 - Live GitHub activity heatmap
 - Resume download button (appears when `public/resume.pdf` exists)
