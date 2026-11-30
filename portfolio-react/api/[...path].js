@@ -1,4 +1,11 @@
-// Vercel serverless entry point for all /api/* requests.
+
 import app from '../server/app.js'
 
-export default app
+export default function handler(req, res) {
+  // Ensure Express receives the expected /api/... route.
+  if (!req.url.startsWith('/api/')) {
+    req.url = `/api${req.url.startsWith('/') ? req.url : `/${req.url}`}`
+  }
+
+  return app(req, res)
+}
